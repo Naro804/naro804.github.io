@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TamLesh Roleplay - Forum</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f141c;
+            color: #f5f6f7;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: #181e29;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 3px solid #10141d;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            font-style: italic;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .logo span { color: #d85826; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            height: 100%;
+            align-items: center;
+            margin-left: 40px;
+        }
+
+        .nav-links li {
+            padding: 0 15px;
+            color: #9ba3b0;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .nav-links li:hover, .nav-links li.active {
+            color: #d85826;
+            border-bottom: 3px solid #d85826;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auth-buttons button {
+            background: transparent;
+            border: 1px solid #d85826;
+            color: #d85826;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .auth-buttons button:hover {
+            background: #d85826;
+            color: #181e29;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #d85826;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- EXAKTE GRAND RP ROLLEN FARBEN (AUS DEINEN SCREENSHOTS) --- */
+        .role-badge {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-top: 4px;
+            font-weight: 700;
+            text-align: center;
+            width: max-content;
+            letter-spacing: 0.3px;
+            display: inline-block;
+        }
+        
+        /* Farbzuweisungen laut hochgeladener Bilder */
+        .role-pm { background-color: #A30000; color: #ffffff !important; }             /* Project Management (Dunkelrot) */
+        .role-curator { background-color: #A30000; color: #ffffff !important; }        /* Curator of the Project */
+        .role-tech { background-color: #D85826; color: #ffffff !important; }           /* Technical Administrator (Orange) */
+        .role-chief { background-color: #C7F3C7; color: #111111 !important; }          /* Chief Administrator (Hellgrün, dunkler Text) */
+        .role-deputy { background-color: #007B00; color: #ffffff !important; }         /* Deputy Chief Administrator (Dunkelgrün) */
+        .role-cur-admin { background-color: #8EE5EE; color: #111111 !important; }      /* Curator of the administration (Hellblau) */
+        .role-senior { background-color: #FF1493; color: #ffffff !important; }         /* Senior Administrator (Neon-Pink) */
+        .role-admin { background-color: #3F68E1; color: #ffffff !important; }          /* Server Administrator (Königsblau) */
+        .role-unoff { background-color: #FFFF80; color: #222222 !important; }          /* Leader of unofficial org (Pastellgelb) */
+        .role-leader { background-color: #FFFF80; color: #222222 !important; }         /* Leader (Pastellgelb) */
+        .role-dev { background-color: #10ac84; color: #ffffff !important; }            /* Main DEV */
+        .role-spieler { background-color: #57606f; color: #ffffff !important; }        /* Spieler / User (Grau) */
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+            color: #9ba3b0;
+            font-size: 18px;
+        }
+
+        .nav-icons i { cursor: pointer; transition: 0.2s; }
+        .nav-icons i:hover { color: #fff; }
+
+        /* --- BANNER --- */
+        .welcome-banner {
+            background: linear-gradient(135deg, rgba(31,18,18,0.9) 0%, rgba(16,21,36,0.85) 100%), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070') no-repeat center/cover;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 1px solid #232d3d;
+        }
+
+        .welcome-banner h1 { font-size: 36px; margin-bottom: 15px; font-weight: 600; }
+        .welcome-banner p { color: #9ba3b0; font-size: 14px; margin-bottom: 25px; }
+
+        /* --- MAIN CONTAINER --- */
+        .main-container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 25px;
+        }
+
+        .forum-actions {
+            grid-column: 1 / -1;
+            background-color: #141923;
+            padding: 15px 20px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #1f293a;
+        }
+
+        .action-links { display: flex; gap: 20px; color: #9ba3b0; font-size: 14px; font-weight: 500; }
+        .action-links span { cursor: pointer; }
+        .action-links span:hover { color: #fff; }
+
+        .action-buttons { display: flex; gap: 10px; }
+
+        .btn-blue { background-color: #00a4f5; color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; }
+        .btn-pink { background-color: #d85826; color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; }
+
+        /* --- FORUM SECTION --- */
+        .forum-block {
+            background-color: #141923;
+            border-radius: 6px;
+            border: 1px solid #1f293a;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .forum-header {
+            background-color: #181e29;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1f293a;
+        }
+
+        .forum-row {
+            display: grid;
+            grid-template-columns: 50px 1fr 120px 300px;
+            padding: 18px 20px;
+            border-bottom: 1px solid #1a2230;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        
+        .clickable-row { cursor: pointer; }
+        .clickable-row:hover { background-color: #1c2331; }
+        .forum-row:last-child { border-bottom: none; }
+
+        .forum-icon { font-size: 22px; color: #d85826; }
+
+        .forum-title-container h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f5f6f7;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Präfix Badges */
+        .prefix-badge-inline {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .prefix-inline-pending { background-color: #ffb300; color: #000; }
+        .prefix-inline-curator { background-color: #cc0000; color: #fff; }
+        .prefix-inline-approved { background-color: #2e7d32; color: #fff; }
+        .prefix-inline-rejected { background-color: #c62828; color: #fff; }
+        .prefix-inline-reviewed { background-color: #00838f; color: #fff; }
+        .prefix-inline-consideration { background-color: #ef6c00; color: #fff; }
+
+        .forum-subtitle { font-size: 12px; color: #6c7685; margin-top: 4px; }
+        .forum-stats { text-align: center; font-size: 13px; }
+        .forum-stats .count { display: block; font-weight: 600; color: #fff; }
+        .forum-stats .label { font-size: 11px; color: #6c7685; }
+
+        .forum-last-post { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+        .last-post-avatar {
+            width: 32px; height: 32px; border-radius: 4px; background-color: #d85826;
+            display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; color: #fff;
+        }
+
+        .last-post-info a { color: #fff; text-decoration: none; font-weight: 500; display: block; }
+        .last-post-info .meta { color: #6c7685; margin-top: 2px; }
+
+        /* --- XENFORO THREAD VIEW --- */
+        .post-container {
+            background-color: #141923;
+            border: 1px solid #1f293a;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+        }
+
+        .post-sidebar {
+            background-color: #181e29;
+            padding: 20px;
+            text-align: center;
+            border-right: 1px solid #1f293a;
+        }
+
+        .post-sidebar .user-avatar-big {
+            width: 90px; height: 90px; border-radius: 4px; background-color: #d85826;
+            margin: 0 auto 10px auto; display: flex; align-items: center; justify-content: center;
+            font-size: 32px; font-weight: bold; color: #fff; background-size: cover; background-position: center;
+        }
+
+        .post-sidebar .user-name-title { font-weight: bold; color: #fff; font-size: 16px; margin-bottom: 5px; cursor: pointer; }
+        .post-sidebar .user-name-title:hover { text-decoration: underline; }
+        .post-sidebar .user-usertitle { color: #9ba3b0; font-size: 12px; margin-bottom: 8px; }
+
+        .post-sidebar .user-extra-stats {
+            text-align: left; border-top: 1px solid #232d3d; margin-top: 10px; padding-top: 10px; font-size: 11px; color: #6c7685;
+        }
+        .post-sidebar .user-extra-stats div { display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .post-sidebar .user-extra-stats span.val { color: #fff; }
+
+        .post-main { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+        .post-header-meta { display: flex; justify-content: space-between; font-size: 12px; color: #6c7685; border-bottom: 1px solid #1f293a; padding-bottom: 8px; margin-bottom: 15px; }
+        .post-header-meta .meta-right i { margin-left: 10px; cursor: pointer; }
+        .post-body-content { font-size: 14px; line-height: 1.6; color: #f5f6f7; white-space: pre-wrap; }
+        
+        .post-footer-actions { border-top: 1px solid #1f293a; margin-top: 20px; padding-top: 8px; display: flex; justify-content: space-between; font-size: 12px; color: #6c7685; }
+        .post-footer-actions span { cursor: pointer; }
+        .post-footer-actions span:hover { color: #fff; }
+
+        /* Admin/Moderator Quick-Panel */
+        .admin-thread-panel {
+            background-color: #1e1b29; border: 1px solid #ff3b30; padding: 15px; border-radius: 6px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;
+        }
+
+        /* --- PROFILE WINDOW OVERLAY --- */
+        .profile-card-container {
+            background: #141923; border: 1px solid #1f293a; border-radius: 6px; padding: 20px; margin-bottom: 25px;
+        }
+        .profile-tabs { display: flex; border-bottom: 2px solid #1f293a; margin-bottom: 20px; }
+        .profile-tab { padding: 10px 20px; font-weight: 600; color: #9ba3b0; cursor: pointer; }
+        .profile-tab.active { color: #d85826; border-bottom: 2px solid #d85826; }
+        
+        .profile-header-block { display: flex; gap: 20px; align-items: flex-start; }
+        .profile-avatar-editable { width: 120px; height: 120px; border-radius: 4px; background: #d85826; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: bold; position: relative; }
+        .profile-avatar-editable .upload-overlay { position: absolute; bottom: 0; width: 100%; background: rgba(0,0,0,0.6); font-size: 11px; text-align: center; padding: 4px 0; cursor: pointer; color: #fff; }
+
+        .profile-info-side { flex: 1; }
+        .profile-info-side h2 { font-size: 24px; color: #fff; display: flex; align-items: center; gap: 10px; }
+        .profile-stats-row { display: flex; gap: 40px; margin-top: 15px; background: #0f141c; padding: 12px; border-radius: 4px; }
+        .profile-stat-box { font-size: 12px; color: #6c7685; }
+        .profile-stat-box strong { display: block; font-size: 18px; color: #fff; }
+
+        .status-input-box { margin-top: 20px; }
+        .status-input-box input { width: 100%; background: #0f141c; border: 1px solid #1f293a; color: #fff; padding: 12px; border-radius: 4px; }
+
+        /* --- SIDEBAR & EDITOR --- */
+        .sidebar-block { background-color: #141923; border-radius: 6px; border: 1px solid #1f293a; padding: 20px; margin-bottom: 20px; }
+        .sidebar-block h3 { font-size: 15px; border-bottom: 1px solid #1f293a; padding-bottom: 10px; margin-bottom: 15px; color: #9ba3b0; text-transform: uppercase; font-weight: 600; }
+        .sidebar-user-item { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14px; cursor: pointer; }
+        .sidebar-user-item:hover { text-decoration: underline; }
+
+        .editor-container { background-color: #141923; border-radius: 6px; border: 1px solid #1f293a; padding: 25px; display: none; }
+        .editor-title { font-size: 20px; margin-bottom: 20px; font-weight: 500; }
+        .input-title { width: 100%; background-color: #0f141c; border: 1px solid #1f293a; padding: 12px; color: white; border-radius: 4px; margin-bottom: 20px; font-size: 16px; }
+        .textarea-editor { width: 100%; height: 150px; background-color: #0f141c; border: 1px solid #1f293a; color: white; padding: 15px; resize: none; border-radius: 4px; font-size: 15px; margin-bottom: 20px; }
+
+        /* --- MODALS --- */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: #141923; border: 1px solid #1f293a; padding: 30px; border-radius: 6px; width: 430px; position: relative; }
+        .modal-content h2 { margin-bottom: 20px; font-size: 20px; }
+        .modal-content label { font-size: 12px; color: #9ba3b0; display: block; margin-bottom: 5px; }
+        .modal-content input, .modal-content select { width: 100%; padding: 10px; margin-bottom: 15px; background: #0f141c; border: 1px solid #1f293a; color: white; border-radius: 4px; font-size: 14px; }
+        .modal-content button { width: 100%; padding: 12px; background: #d85826; border: none; color: white; font-weight: bold; cursor: pointer; border-radius: 4px; }
+        .close-modal { position: absolute; top: 15px; right: 15px; cursor: pointer; color: #6c7685; }
+        .btn-back { background: transparent; border: 1px solid #1f293a; color: #9ba3b0; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600; }
+        .btn-back:hover { color: #fff; background-color: #181e29; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="showForums()"><span>T</span>amLesh <span>R</span>oleplay</div>
+        <ul class="nav-links">
+            <li onclick="showForums()">Home</li>
+            <li class="active" onclick="showForums()">Forums</li>
+            <li>What's new</li>
+            <li onclick="openProfileCustomizer()">Members</li>
+        </ul>
+        <div class="user-section" id="userSection"></div>
+    </nav>
+
+    <div class="welcome-banner" id="welcomeBanner">
+        <h1>Welcome!</h1>
+        <p>By registering with us, you'll be able to discuss, share and private message with other members of our community.</p>
+    </div>
+
+    <div class="main-container">
+        
+        <div class="forum-actions">
+            <div class="action-links">
+                <span>New posts</span>
+                <span>Find threads</span>
+                <span>Search forums</span>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-pink" onclick="openThreadEditor()"><i class="fa-solid fa-pen"></i> Post thread...</button>
+            </div>
+        </div>
+
+        <div id="leftContent">
+            
+            <div id="mainForumsBlock" class="forum-block">
+                <div class="forum-header">
+                    <span>Game Section</span>
+                </div>
+                <div class="forum-row clickable-row" onclick="showSubForums()">
+                    <div class="forum-icon"><i class="fa-regular fa-comments"></i></div>
+                    <div class="forum-title-container">
+                        <h3>DE 01 <span class="badge-new">NEW</span></h3>
+                        <div class="forum-subtitle">Sub-forums: Server-Regeln, Beschwerden, Bewerbungen...</div>
+                    </div>
+                    <div class="forum-stats"><span id="totalThreadsCount" class="count">0</span><span class="label">Threads</span></div>
+                    <div class="forum-last-post" id="mainForumLastPost">Keine Beiträge</div>
+                </div>
+            </div>
+
+            <div id="subForumsBlock" class="forum-block" style="display:none;">
+                <div class="forum-header" style="justify-content: space-between;">
+                    <span>DE 01</span>
+                    <button class="btn-back" onclick="showForums()"><i class="fa-solid fa-arrow-left"></i> Zurück</button>
+                </div>
+                <div class="forum-row clickable-row" onclick="viewCategory('Server-Regeln')">
+                    <div class="forum-icon"><i class="fa-regular fa-comments"></i></div>
+                    <div class="forum-title-container"><h3>Server-Regeln</h3></div>
+                    <div class="forum-stats"><span class="count" id="count-Server-Regeln">0</span><span class="label">Threads</span></div>
+                    <div class="forum-last-post" id="last-Server-Regeln">Keine Beiträge</div>
+                </div>
+                <div class="forum-row clickable-row" onclick="viewCategory('Beschwerden')">
+                    <div class="forum-icon"><i class="fa-regular fa-comments"></i></div>
+                    <div class="forum-title-container"><h3>Beschwerden</h3></div>
+                    <div class="forum-stats"><span class="count" id="count-Beschwerden">0</span><span class="label">Threads</span></div>
+                    <div class="forum-last-post" id="last-Beschwerden">Keine Beiträge</div>
+                </div>
+                <div class="forum-row clickable-row" onclick="viewCategory('Bewerbungen')">
+                    <div class="forum-icon"><i class="fa-regular fa-comments"></i></div>
+                    <div class="forum-title-container"><h3>Bewerbungen</h3></div>
+                    <div class="forum-stats"><span class="count" id="count-Bewerbungen">0</span><span class="label">Threads</span></div>
+                    <div class="forum-last-post" id="last-Bewerbungen">Keine Beiträge</div>
+                </div>
+            </div>
+
+            <div id="categoryThreadsBlock" class="forum-block" style="display:none;">
+                <div class="forum-header" style="justify-content: space-between;">
+                    <span id="currentCategoryTitle">Threads</span>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn-pink" onclick="openThreadEditorFromCurrent()"><i class="fa-solid fa-pen"></i> Thread erstellen</button>
+                        <button class="btn-back" onclick="showSubForums()"><i class="fa-solid fa-arrow-left"></i> Zurück</button>
+                    </div>
+                </div>
+                <div id="threadsListContainer"></div>
+            </div>
+
+            <div id="threadDetailView" style="display:none;">
+                <div class="admin-thread-panel" id="adminPanel" style="display:none;">
+                    <div>
+                        <strong style="color:#ff3b30;"><i class="fa-solid fa-shield-halved"></i> Admin Moderation:</strong>
+                        <span id="lockStatusText" style="margin-left:15px; font-size:13px;"></span>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <select id="adminPrefixChange" style="padding:5px; margin-bottom:0; width:180px; background:#0f141c; color:#fff; border:1px solid #1f293a;" onchange="adminChangePrefix()">
+                            <option value="none">Präfix ändern...</option>
+                            <option value="pending">Pending Review</option>
+                            <option value="curator">For Curator of the Project</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="reviewed">Reviewed</option>
+                            <option value="consideration">On Consideration</option>
+                        </select>
+                        <button class="btn-blue" style="background:#ff9500;" onclick="adminToggleLock()"><i class="fa-solid fa-lock"></i> Lock / Unlock</button>
+                        <button class="btn-blue" style="background:#d85826;" onclick="adminDeleteThread()"><i class="fa-solid fa-trash-can"></i> Delete Thread</button>
+                    </div>
+                </div>
+
+                <div id="threadPostsContainer"></div>
+
+                <div class="forum-block" style="padding:20px;" id="replyFormContainer">
+                    <h3 style="margin-bottom:15px; font-size:16px;">Antworten</h3>
+                    <textarea class="textarea-editor" id="replyContentInput" placeholder="Schreibe eine Antwort..."></textarea>
+                    <button class="btn-blue" style="background:#d85826;" onclick="submitReply()">Antworten absenden</button>
+                    <button class="btn-back" style="margin-left:10px; padding:9px 16px;" onclick="backToCategory()">Zurück zur Liste</button>
+                </div>
+                <div id="threadLockedMessage" style="display:none; background:#181e29; padding:15px; text-align:center; border-radius:6px; color:#6c7685;">
+                    <i class="fa-solid fa-lock"></i> Dieses Thema wurde geschlossen. Du kannst hier nicht mehr antworten.
+                </div>
+            </div>
+
+            <div id="profileCustomizerBlock" class="profile-card-container" style="display:none;">
+                <div class="profile-tabs">
+                    <div class="profile-tab active">Your account</div>
+                    <div class="profile-tab">Bookmarks</div>
+                    <button class="btn-back" style="margin-left:auto; margin-top:5px; height:30px;" onclick="showForums()">Schließen</button>
+                </div>
+                <div class="profile-header-block">
+                    <div class="profile-avatar-editable" id="profileCardAvatar">
+                        <span>A</span>
+                        <div class="upload-overlay" onclick="triggerAvatarUpload()">Ändern (URL)</div>
+                    </div>
+                    <div class="profile-info-side">
+                        <h2 id="profileCardName">Username</h2>
+                        <div style="color:#9ba3b0; font-size:13px; margin-top:3px;">New Member</div>
+                        <div class="profile-stats-row">
+                            <div class="profile-stat-box">Messages <strong id="profileCardMsgCount">0</strong></div>
+                            <div class="profile-stat-box">Reaction score <strong>0</strong></div>
+                            <div class="profile-stat-box">Trophy points <strong>1</strong></div>
+                        </div>
+                        <div class="status-input-box">
+                            <input type="text" id="statusUpdateInput" placeholder="Update your status...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="threadEditor" class="editor-container">
+                <div class="editor-title" id="editorTitleText">Post Thread</div>
+                <div>
+                    <select id="prefixSelector" style="width: 200px; padding: 10px; background: #0f141c; color: white; border: 1px solid #1f293a; margin-bottom: 15px; border-radius: 4px;">
+                        <option value="none">(No prefix)</option>
+                        <option value="pending">Pending review</option>
+                        <option value="curator">for curator of the project</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="reviewed">Reviewed</option>
+                        <option value="consideration">On Consideration</option>
+                    </select>
+                </div>
+                <input type="text" class="input-title" id="threadTitleInput" placeholder="Thread title">
+                <textarea class="textarea-editor" id="threadContentInput" placeholder="Schreibe deinen Beitrag hier..."></textarea>
+                <button class="btn-blue" style="background:#d85826;" onclick="submitThread()">Post Thread</button>
+                <button class="btn-back" style="margin-left:10px; padding:11px 16px;" onclick="cancelEditor()">Abbrechen</button>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="sidebar-block">
+                <h3>Registered Members</h3>
+                <div id="allMembersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <i class="fa-solid fa-xmark close-modal" onclick="closeAuthModal()"></i>
+            <h2 id="modalTitle">Login</h2>
+            <input type="text" id="authUsername" placeholder="Benutzername">
+            <input type="email" id="authEmail" placeholder="E-Mail Addresse (nur Registrierung)" style="display:none;">
+            <input type="password" id="authPassword" placeholder="Passwort">
+            <select id="authRoleSelect" style="display:none;">
+                <option value="Spieler">Spieler</option>
+                <option value="Leader">Leader</option>
+                <option value="Leader of an unoff. org">Leader of an unoff. org</option>
+                <option value="Server Administrator">Server Administrator</option>
+                <option value="Senior Administrator">Senior Administrator</option>
+                <option value="Curator of the administration">Curator of the administration</option>
+                <option value="Deputy Chief Administrator">Deputy Chief Administrator</option>
+                <option value="Chief Administrator">Chief Administrator</option>
+                <option value="Technical Administrator">Technical Administrator</option>
+                <option value="Curator of the Project">Curator of the Project</option>
+                <option value="Main DEV">Main DEV</option>
+                <option value="Project Management">Project Management</option>
+            </select>
+            <button id="modalBtn" onclick="handleAuth()">Einloggen</button>
+            <p id="authError" style="color:#f24976; font-size:13px; margin-top:10px; display:none;"></p>
+            <p style="font-size:12px; margin-top:15px; color:#9ba3b0; text-align:center; cursor:pointer;" id="toggleAuthMode" onclick="toggleAuthMode()">Noch keinen Account? Registrieren</p>
+        </div>
+    </div>
+
+    <div class="modal" id="adminMemberModal">
+        <div class="modal-content">
+            <i class="fa-solid fa-xmark close-modal" onclick="closeAdminMemberModal()"></i>
+            <h2><i class="fa-solid fa-user-gear"></i> Member verwalten</h2>
+            <input type="hidden" id="manageUserOldName">
+            
+            <label>Username ändern</label>
+            <input type="text" id="manageUserName">
+
+            <label>E-Mail Adresse (Einsehen)</label>
+            <input type="text" id="manageUserEmail" disabled style="opacity: 0.6; background: #181e29;">
+
+            <label>Passwort (Einsehen)</label>
+            <input type="text" id="manageUserPassword" disabled style="opacity: 0.6; background: #181e29;">
+
+            <label>Rolle zuweisen</label>
+            <select id="manageUserRole">
+                <option value="Spieler">Spieler</option>
+                <option value="Leader">Leader</option>
+                <option value="Leader of an unoff. org">Leader of an unoff. org</option>
+                <option value="Server Administrator">Server Administrator</option>
+                <option value="Senior Administrator">Senior Administrator</option>
+                <option value="Curator of the administration">Curator of the administration</option>
+                <option value="Deputy Chief Administrator">Deputy Chief Administrator</option>
+                <option value="Chief Administrator">Chief Administrator</option>
+                <option value="Technical Administrator">Technical Administrator</option>
+                <option value="Curator of the Project">Curator of the Project</option>
+                <option value="Main DEV">Main DEV</option>
+                <option value="Project Management">Project Management</option>
+            </select>
+
+            <button style="background: #30d158; color: black;" onclick="saveAdminMemberChanges()">Änderungen speichern</button>
+        </div>
+    </div>
+
+    <script>
+        // Exaktes GrandRP Mapping basierend auf hochgeladenen Bildern
+        const ROLES = {
+            "Project Management": "role-pm", 
+            "Main DEV": "role-dev", 
+            "Curator of the Project": "role-curator",
+            "Technical Administrator": "role-tech", 
+            "Chief Administrator": "role-chief", 
+            "Deputy Chief Administrator": "role-deputy",
+            "Curator of the administration": "role-cur-admin", 
+            "Senior Administrator": "role-senior", 
+            "Server Administrator": "role-admin",
+            "Leader of an unoff. org": "role-unoff", 
+            "Leader": "role-leader", 
+            "Spieler": "role-spieler"
+        };
+
+        const MODERATOR_ROLES = ["Server Administrator", "Senior Administrator", "Curator of the administration", "Deputy Chief Administrator", "Chief Administrator", "Technical Administrator", "Curator of the Project", "Main DEV", "Project Management"];
+
+        const PREFIX_LABELS = {
+            "none": "",
+            "pending": '<span class="prefix-badge-inline prefix-inline-pending">Pending review</span>',
+            "curator": '<span class="prefix-badge-inline prefix-inline-curator">for curator of the project</span>',
+            "approved": '<span class="prefix-badge-inline prefix-inline-approved">Approved</span>',
+            "rejected": '<span class="prefix-badge-inline prefix-inline-rejected">Rejected</span>',
+            "reviewed": '<span class="prefix-badge-inline prefix-inline-reviewed">Reviewed</span>',
+            "consideration": '<span class="prefix-badge-inline prefix-inline-consideration">On Consideration</span>'
+        };
+
+        let currentUser = JSON.parse(localStorage.getItem('user')) || null;
+        let isLoginMode = true;
+        let currentCategory = "";
+        let activeThreadId = null;
+
+        const defaultAdmin = { username: "Admin", email: "admin@tamlesh.de", password: "123", role: "Project Management", avatarUrl: "", messages: 0, joined: "Jul 9, 2026" };
+        let usersDatabase = JSON.parse(localStorage.getItem('usersDatabase')) || [defaultAdmin];
+        let threadsDatabase = JSON.parse(localStorage.getItem('threadsDatabase')) || [];
+
+        function hasFullPermissions() {
+            if (!currentUser) return false;
+            if (currentUser.username.toLowerCase() === "admin") return true;
+            return MODERATOR_ROLES.includes(currentUser.role);
+        }
+
+        function init() {
+            renderUserSection();
+            renderAllMembersSidebar();
+            updateForumStatsAndLastPosts();
+        }
+
+        function renderUserSection() {
+            const container = document.getElementById('userSection');
+            if(currentUser) {
+                let roleClass = ROLES[currentUser.role] || "role-spieler";
+                let avHtml = currentUser.avatarUrl ? `<div class="avatar" style="background-image:url('${currentUser.avatarUrl}'); background-size:cover;"></div>` : `<div class="avatar">${currentUser.username.charAt(0).toUpperCase()}</div>`;
+                container.innerHTML = `
+                    <div class="user-profile" onclick="openProfileCustomizer()">
+                        ${avHtml}
+                        <div class="user-name">
+                            <span>${currentUser.username}</span>
+                            <span class="role-badge ${roleClass}">${currentUser.role}</span>
+                        </div>
+                    </div>
+                    <div class="nav-icons">
+                        <i class="fa-solid fa-right-from-bracket" title="Ausloggen" onclick="logout()"></i>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="auth-buttons">
+                        <button onclick="openAuthModal(true)">Login</button>
+                        <button onclick="openAuthModal(false)" style="background:#d85826; color:white; border-color:#d85826;">Registrieren</button>
+                    </div>
+                `;
+            }
+        }
+
+        function renderAllMembersSidebar() {
+            const list = document.getElementById('allMembersList');
+            list.innerHTML = "";
+            usersDatabase.forEach(u => {
+                let div = document.createElement('div');
+                div.className = "sidebar-user-item";
+                let roleClass = ROLES[u.role] || "role-spieler";
+                div.innerHTML = `
+                    <div class="avatar" style="width:24px; height:24px; font-size:11px; ${u.avatarUrl ? `background-image:url('${u.avatarUrl}'); background-size:cover;` : ''}">${u.avatarUrl ? '' : u.username.charAt(0).toUpperCase()}</div>
+                    <div>
+                        <strong>${u.username}</strong>
+                        <div class="role-badge ${roleClass}" style="font-size:8px; padding:1px 4px; margin-top:1px;">${u.role}</div>
+                    </div>
+                `;
+                div.onclick = () => { openAdminMemberManagement(u.username); };
+                list.appendChild(div);
+            });
+        }
+
+        function openAdminMemberManagement(username) {
+            if(!hasFullPermissions()) {
+                alert("Du hast keine Berechtigung, Profile zu verwalten.");
+                return;
+            }
+            const targetUser = usersDatabase.find(u => u.username.toLowerCase() === username.toLowerCase());
+            if(!targetUser) return;
+
+            document.getElementById('manageUserOldName').value = targetUser.username;
+            document.getElementById('manageUserName').value = targetUser.username;
+            document.getElementById('manageUserEmail').value = targetUser.email || "Nicht hinterlegt";
+            document.getElementById('manageUserPassword').value = targetUser.password;
+            document.getElementById('manageUserRole').value = targetUser.role;
+
+            document.getElementById('adminMemberModal').style.display = 'flex';
+        }
+
+        function closeAdminMemberModal() {
+            document.getElementById('adminMemberModal').style.display = 'none';
+        }
+
+        function saveAdminMemberChanges() {
+            const oldName = document.getElementById('manageUserOldName').value;
+            const newName = document.getElementById('manageUserName').value.trim();
+            const newRole = document.getElementById('manageUserRole').value;
+
+            if(!newName) return;
+
+            if(oldName.toLowerCase() !== newName.toLowerCase() && usersDatabase.find(u => u.username.toLowerCase() === newName.toLowerCase())) {
+                alert("Dieser Username ist bereits vergeben!");
+                return;
+            }
+
+            let targetUser = usersDatabase.find(u => u.username === oldName);
+            if(targetUser) {
+                targetUser.username = newName;
+                targetUser.role = newRole;
+            }
+
+            // LIVE-SYNCHRONISATION OBEN RECHTS IN DER NAVBAR
+            if(currentUser && currentUser.username === oldName) {
+                currentUser.username = newName;
+                currentUser.role = newRole;
+                localStorage.setItem('user', JSON.stringify(currentUser));
+            }
+
+            threadsDatabase.forEach(t => {
+                if(t.author === oldName) t.author = newName;
+                if(t.replies) {
+                    t.replies.forEach(r => {
+                        if(r.author === oldName) r.author = newName;
+                    });
+                }
+            });
+
+            localStorage.setItem('usersDatabase', JSON.stringify(usersDatabase));
+            localStorage.setItem('threadsDatabase', JSON.stringify(threadsDatabase));
+
+            closeAdminMemberModal();
+            init(); // Rendert die obere Navbar & Sidebar direkt neu
+
+            if(activeThreadId) {
+                viewThread(activeThreadId);
+            } else if (currentCategory) {
+                viewCategory(currentCategory);
+            }
+        }
+
+        function updateForumStatsAndLastPosts() {
+            const categories = ["Server-Regeln", "Beschwerden", "Bewerbungen"];
+            document.getElementById('totalThreadsCount').innerText = threadsDatabase.length;
+
+            categories.forEach(cat => {
+                const filtered = threadsDatabase.filter(t => t.category === cat);
+                document.getElementById(`count-${cat}`).innerText = filtered.length;
+
+                const lastPostContainer = document.getElementById(`last-${cat}`);
+                if(filtered.length > 0) {
+                    const lastThread = filtered[filtered.length - 1];
+                    let label = PREFIX_LABELS[lastThread.prefix] || "";
+                    lastPostContainer.innerHTML = `
+                        <div class="last-post-avatar">${lastThread.author.charAt(0).toUpperCase()}</div>
+                        <div class="last-post-info">
+                            <a href="#" onclick="viewThread(${lastThread.id}); event.preventDefault();">${label} ${lastThread.title}</a>
+                            <div class="meta">${lastThread.date} - <span style="color:#d85826">${lastThread.author}</span></div>
+                        </div>
+                    `;
+                } else {
+                    lastPostContainer.innerHTML = "Keine Beiträge";
+                }
+            });
+
+            const mainLast = document.getElementById('mainForumLastPost');
+            if(threadsDatabase.length > 0) {
+                const lastT = threadsDatabase[threadsDatabase.length - 1];
+                mainLast.innerHTML = `<div>${lastT.title} (von ${lastT.author})</div>`;
+            } else {
+                mainLast.innerHTML = "Keine Beiträge";
+            }
+        }
+
+        function viewCategory(categoryName) {
+            currentCategory = categoryName;
+            hideAllBlocks();
+            document.getElementById('categoryThreadsBlock').style.display = 'block';
+            document.getElementById('currentCategoryTitle').innerText = categoryName;
+            renderCategoryThreads();
+        }
+
+        function renderCategoryThreads() {
+            const container = document.getElementById('threadsListContainer');
+            const filtered = threadsDatabase.filter(t => t.category === currentCategory);
+
+            if(filtered.length === 0) {
+                container.innerHTML = `<div style="padding:30px; text-align:center; color:#6c7685;">Keine Themen in dieser Sektion vorhanden.</div>`;
+                return;
+            }
+
+            let html = "";
+            [...filtered].reverse().forEach(t => {
+                let pLabel = PREFIX_LABELS[t.prefix] || "";
+                let lockIcon = t.locked ? `<i class="fa-solid fa-lock" style="color:#6c7685; margin-left:5px; font-size:12px;"></i>` : "";
+                html += `
+                    <div class="forum-row clickable-row" onclick="viewThread(${t.id})">
+                        <div class="forum-icon"><i class="fa-regular fa-file-lines"></i></div>
+                        <div class="forum-title-container">
+                            <h3>${pLabel} <span>${t.title}</span> ${lockIcon}</h3>
+                            <div class="forum-subtitle">Gestartet von ${t.author} • ${t.date}</div>
+                        </div>
+                        <div class="forum-stats"></div>
+                        <div class="forum-last-post">
+                            <div class="last-post-avatar">${t.author.charAt(0).toUpperCase()}</div>
+                            <div class="last-post-info">
+                                <div class="meta">${t.date} <br> von <span style="color:#d85826">${t.author}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function viewThread(threadId) {
+            activeThreadId = threadId;
+            const thread = threadsDatabase.find(t => t.id === threadId);
+            if(!thread) return;
+
+            currentCategory = thread.category;
+            hideAllBlocks();
+            document.getElementById('threadDetailView').style.display = 'block';
+
+            const adminPanel = document.getElementById('adminPanel');
+            if(hasFullPermissions()) {
+                adminPanel.style.display = 'flex';
+                document.getElementById('lockStatusText').innerText = thread.locked ? "Status: GESCHLOSSEN" : "Status: Offen";
+            } else {
+                adminPanel.style.display = 'none';
+            }
+
+            if(thread.locked) {
+                document.getElementById('replyFormContainer').style.display = 'none';
+                document.getElementById('threadLockedMessage').style.display = 'block';
+            } else {
+                document.getElementById('replyFormContainer').style.display = 'block';
+                document.getElementById('threadLockedMessage').style.display = 'none';
+            }
+
+            renderThreadPosts(thread);
+        }
+
+        function renderThreadPosts(thread) {
+            const container = document.getElementById('threadPostsContainer');
+            let pLabel = PREFIX_LABELS[thread.prefix] || "";
+            
+            let authorObj = usersDatabase.find(u => u.username === thread.author) || { role: "Spieler", joined: "Jul 9, 2026", messages: 1, avatarUrl: "" };
+            let sideAvStyle = authorObj.avatarUrl ? `background-image:url('${authorObj.avatarUrl}');` : "";
+            let sideAvLetter = authorObj.avatarUrl ? "" : thread.author.charAt(0).toUpperCase();
+
+            let html = `
+                <div style="margin-bottom: 15px; font-size: 22px; font-weight: 500;">
+                    ${pLabel} ${thread.title}
+                </div>
+                <div class="post-container">
+                    <div class="post-sidebar">
+                        <div class="user-avatar-big" style="${sideAvStyle}">${sideAvLetter}</div>
+                        <div class="user-name-title" onclick="openAdminMemberManagement('${thread.author}')">${thread.author}</div>
+                        <div class="role-badge ${ROLES[authorObj.role] || 'role-spieler'}" style="margin:0 auto 10px auto;">${authorObj.role}</div>
+                        <div class="user-usertitle">Member</div>
+                        <div class="user-extra-stats">
+                            <div><span>Joined:</span> <span class="val">${authorObj.joined || 'Jul 9, 2026'}</span></div>
+                            <div><span>Messages:</span> <span class="val">${authorObj.messages || 1}</span></div>
+                        </div>
+                    </div>
+                    <div class="post-main">
+                        <div>
+                            <div class="post-header-meta">
+                                <span class="meta-left">${thread.date}</span>
+                                <span class="meta-right"><i class="fa-solid fa-share-nodes"></i> <i class="fa-solid fa-bookmark"></i> #1</span>
+                            </div>
+                            <div class="post-body-content">${thread.content}</div>
+                        </div>
+                        <div class="post-footer-actions">
+                            <span>Report</span>
+                            <span><i class="fa-regular fa-thumbs-up"></i> Like</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if(thread.replies) {
+                thread.replies.forEach((reply, index) => {
+                    let rAuthorObj = usersDatabase.find(u => u.username === reply.author) || { role: "Spieler", joined: "Jul 9, 2026", messages: 1, avatarUrl: "" };
+                    let rSideAvStyle = rAuthorObj.avatarUrl ? `background-image:url('${rAuthorObj.avatarUrl}');` : "";
+                    let rSideAvLetter = rAuthorObj.avatarUrl ? "" : reply.author.charAt(0).toUpperCase();
+
+                    html += `
+                        <div class="post-container">
+                            <div class="post-sidebar">
+                                <div class="user-avatar-big" style="${rSideAvStyle}">${rSideAvLetter}</div>
+                                <div class="user-name-title" onclick="openAdminMemberManagement('${reply.author}')">${reply.author}</div>
+                                <div class="role-badge ${ROLES[rAuthorObj.role] || 'role-spieler'}" style="margin:0 auto 10px auto;">${rAuthorObj.role}</div>
+                                <div class="user-usertitle">Member</div>
+                                <div class="user-extra-stats">
+                                    <div><span>Joined:</span> <span class="val">${rAuthorObj.joined || 'Jul 9, 2026'}</span></div>
+                                    <div><span>Messages:</span> <span class="val">${rAuthorObj.messages || 1}</span></div>
+                                </div>
+                            </div>
+                            <div class="post-main">
+                                <div>
+                                    <div class="post-header-meta">
+                                        <span class="meta-left">${reply.date}</span>
+                                        <span class="meta-right"><i class="fa-solid fa-share-nodes"></i> <i class="fa-solid fa-bookmark"></i> #${index + 2}</span>
+                                    </div>
+                                    <div class="post-body-content">${reply.content}</div>
+                                </div>
+                                <div class="post-footer-actions">
+                                    <span>Report</span>
+                                    <span><i class="fa-regular fa-thumbs-up"></i> Like</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            container.innerHTML = html;
+        }
+
+        function submitReply() {
+            if(!currentUser) { alert("Bitte logge dich ein!"); return; }
+            const text = document.getElementById('replyContentInput').value.trim();
+            if(!text) return;
+
+            const thread = threadsDatabase.find(t => t.id === activeThreadId);
+            if(!thread || thread.locked) return;
+
+            if(!thread.replies) thread.replies = [];
+
+            const now = new Date();
+            thread.replies.push({
+                author: currentUser.username,
+                content: text,
+                date: `Today at ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`
+            });
+
+            currentUser.messages = (currentUser.messages || 0) + 1;
+            let userIdx = usersDatabase.findIndex(u => u.username.toLowerCase() === currentUser.username.toLowerCase());
+            if(userIdx !== -1) usersDatabase[userIdx].messages = currentUser.messages;
+
+            localStorage.setItem('usersDatabase', JSON.stringify(usersDatabase));
+            localStorage.setItem('user', JSON.stringify(currentUser));
+            localStorage.setItem('threadsDatabase', JSON.stringify(threadsDatabase));
+
+            document.getElementById('replyContentInput').value = "";
+            viewThread(activeThreadId);
+        }
+
+        function adminToggleLock() {
+            if(!hasFullPermissions()) return;
+            const thread = threadsDatabase.find(t => t.id === activeThreadId);
+            if(!thread) return;
+            thread.locked = !thread.locked;
+            localStorage.setItem('threadsDatabase', JSON.stringify(threadsDatabase));
+            viewThread(activeThreadId);
+        }
+
+        function adminDeleteThread() {
+            if(!hasFullPermissions()) return;
+            if(!confirm("Möchtest du diesen Thread wirklich permanent löschen?")) return;
+
+            threadsDatabase = threadsDatabase.filter(t => t.id !== activeThreadId);
+            localStorage.setItem('threadsDatabase', JSON.stringify(threadsDatabase));
+            
+            activeThreadId = null;
+            updateForumStatsAndLastPosts();
+            viewCategory(currentCategory);
+        }
+
+        function adminChangePrefix() {
+            if(!hasFullPermissions()) return;
+            const select = document.getElementById('adminPrefixChange');
+            const val = select.value;
+            if(val === "none") return;
+
+            const thread = threadsDatabase.find(t => t.id === activeThreadId);
+            if(!thread) return;
+
+            thread.prefix = val;
+            localStorage.setItem('threadsDatabase', JSON.stringify(threadsDatabase));
+            select.value = "none";
+            viewThread(activeThreadId);
+            updateForumStatsAndLastPosts();
+        }
+
+        function openProfileCustomizer() {
+            if(!currentUser) { openAuthModal(true); return; }
+            hideAllBlocks();
+            document.getElementById('profileCustomizerBlock').style.display = 'block';
+
+            document.getElementById('profileCardName').innerText = currentUser.username;
+            document.getElementById('profileCardMsgCount').innerText = currentUser.messages || 0;
+            
+            const avBox = document.getElementById('profileCardAvatar');
+            if(currentUser.avatarUrl) {
+                avBox.style.backgroundImage = `url('${currentUser.avatarUrl}')`;
+                avBox.querySelector('span').innerText = "";
+            } else {
+                avBox.style.backgroundImage = "none";
+                avBox.querySelector('span').innerText = currentUser.username.charAt(0).toUpperCase();
+            }
+        }
+
+        function triggerAvatarUpload() {
+            const url = prompt("Gib eine direkte Bild-URL für deinen Avatar ein:");
+            if(url !== null) {
+                currentUser.avatarUrl = url;
+                let idx = usersDatabase.findIndex(u => u.username.toLowerCase() === currentUser.username.toLowerCase());
+                if(idx !== -1) usersDatabase[idx].avatarUrl = url;
+
+                localStorage.setItem('usersDatabase', JSON.stringify(usersDatabase));
+                localStorage.setItem('user', JSON.stringify(currentUser));
+                openProfileCustomizer();
+                renderUserSection();
+            }
+        }
+
+        function openThreadEditor() {
+            if(!currentUser) { openAuthModal(true); return; }
+            if(!currentCategory) currentCategory = "Server-Regeln";
+            openThreadEditorFromCurrent();
+        }
+
+        function openThreadEditorFromCurrent() {
+            if(!currentUser) { openAuthModal(true); return; }
+            hideAllBlocks();
+            document.getElementById('threadEditor').style.display = 'block';
+            document.getElementById('editorTitleText').innerText = `Post Thread in: ${currentCategory}`;
+            document.getElementById('threadTitleInput').value = "";
+            document.getElementById('threadContentInput').value = "";
+            document.getElementById('prefixSelector').value = "none";
+        }
+
+        function submitThread() {
+            const title = document.getElementById('threadTitleInput').value.trim();
+            const content = document.getElementById('threadContentInput').value.trim();
+            const prefix = document.getElementById('prefixSelector').value;
+
+            if(!title || !content) { alert("Bitte fülle alle Felder aus!"); return; }
+
+            const now = new Date();
+            const newThread = {
+                id: Date.now(),
+                category: currentCategory,
+                title: title,
+                prefix: prefix,
+                author: currentUser.username,
+                date: `Today at ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`,
+                content: content,
+                locked: false,
+                replies: []
+            };
+
+            threadsDatabase.push(newThread);
+            
+            currentUser.messages = (currentUser.messages || 0) + 1;
+            let idx = usersDatabase.findIndex(u => u.username.toLowerCase() === currentUser.username.toLowerCase());
+            if(idx !== -1) usersDatabase[idx].messages = currentUser.messages;
+
+            localStorage.setItem('usersDatabase', JSON.stringify(usersDatabase));
+            localStorage.setItem('user', JSON.stringify(currentUser));
+            localStorage.setItem('threadsDatabase', JSON.stringify(threadsDatabase));
+
+            updateForumStatsAndLastPosts();
+            viewCategory(currentCategory);
+        }
+
+        function hideAllBlocks() {
+            document.getElementById('mainForumsBlock').style.display = 'none';
+            document.getElementById('subForumsBlock').style.display = 'none';
+            document.getElementById('categoryThreadsBlock').style.display = 'none';
+            document.getElementById('threadDetailView').style.display = 'none';
+            document.getElementById('profileCustomizerBlock').style.display = 'none';
+            document.getElementById('threadEditor').style.display = 'none';
+        }
+
+        function showForums() { activeThreadId = null; hideAllBlocks(); document.getElementById('mainForumsBlock').style.display = 'block'; }
+        function showSubForums() { activeThreadId = null; hideAllBlocks(); document.getElementById('subForumsBlock').style.display = 'block'; }
+        function backToCategory() { activeThreadId = null; viewCategory(currentCategory); }
+        function cancelEditor() { backToCategory(); }
+
+        function openAuthModal(loginMode) {
+            isLoginMode = loginMode;
+            document.getElementById('authModal').style.display = 'flex';
+            document.getElementById('modalTitle').innerText = loginMode ? 'Login' : 'Registrieren';
+            document.getElementById('modalBtn').innerText = loginMode ? 'Einloggen' : 'Registrieren';
+            document.getElementById('authRoleSelect').style.display = loginMode ? 'none' : 'block';
+            document.getElementById('authEmail').style.display = loginMode ? 'none' : 'block';
+            document.getElementById('authError').style.display = 'none';
+        }
+        function closeAuthModal() { document.getElementById('authModal').style.display = 'none'; }
+        function toggleAuthMode() { openAuthModal(!isLoginMode); }
+
+        function handleAuth() {
+            const userInp = document.getElementById('authUsername').value.trim();
+            const emailInp = document.getElementById('authEmail').value.trim();
+            const passInp = document.getElementById('authPassword').value.trim();
+            const roleInp = document.getElementById('authRoleSelect').value;
+            const errorElement = document.getElementById('authError');
+
+            if(!userInp || !passInp) { errorElement.innerText = "Felder ausfüllen."; errorElement.style.display='block'; return; }
+
+            if(isLoginMode) {
+                const user = usersDatabase.find(u => u.username.toLowerCase() === userInp.toLowerCase() && u.password === passInp);
+                if(user) {
+                    currentUser = user;
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                    closeAuthModal(); init();
+                } else {
+                    errorElement.innerText = "Logindaten inkorrekt."; errorElement.style.display='block';
+                }
+            } else {
+                if(usersDatabase.find(u => u.username.toLowerCase() === userInp.toLowerCase())) {
+                    errorElement.innerText = "Name bereits vergeben."; errorElement.style.display='block'; return;
+                }
+                const newUser = { username: userInp, email: emailInp || `${userInp.toLowerCase()}@tamlesh.de`, password: passInp, role: roleInp, avatarUrl: "", messages: 0, joined: "Jul 9, 2026" };
+                usersDatabase.push(newUser);
+                localStorage.setItem('usersDatabase', JSON.stringify(usersDatabase));
+                currentUser = newUser;
+                localStorage.setItem('user', JSON.stringify(currentUser));
+                closeAuthModal(); init();
+            }
+        }
+
+        function logout() { currentUser = null; localStorage.removeItem('user'); showForums(); init(); }
+
+        init();
+    </script>
+</body>
+</html>
